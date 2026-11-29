@@ -1,0 +1,3288 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>خطة الاستعداد للاختبار</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap"
+    rel="stylesheet"
+  >
+
+  <style>
+    body {
+      font-family: 'Tajawal', sans-serif;
+      background: #f8fafc;
+    }
+
+    .custom-checkbox:checked {
+      background-color: #0d9488;
+      border-color: #0d9488;
+      position: relative;
+    }
+
+    .custom-checkbox:checked::after {
+      content: "✓";
+      position: absolute;
+      color: white;
+      font-size: 14px;
+      font-weight: 900;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      line-height: 1;
+    }
+
+    .date-input {
+      direction: ltr;
+      text-align: center;
+    }
+
+    input[type="date"] {
+      font-family: 'Tajawal', sans-serif;
+    }
+
+    .dashboard-card {
+      transition: all .2s ease;
+    }
+
+    .dashboard-card:hover {
+      transform: translateY(-2px);
+    }
+
+    .section-card {
+      scroll-margin-top: 100px;
+    }
+
+    .menu-animation {
+      animation: menuShow .15s ease-out;
+    }
+
+    @keyframes menuShow {
+      from {
+        opacity: 0;
+        transform: translateY(-5px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .source-link {
+      transition: all .2s ease;
+    }
+
+    .source-link:hover {
+      transform: translateY(-1px);
+    }
+
+    .telegram-card {
+      transition: all .2s ease;
+    }
+
+    .telegram-card:hover {
+      transform: translateY(-2px);
+    }
+
+    /* تمييز المهمة الأساسية */
+    .main-task {
+      color: #dc2626;
+      font-weight: 900;
+    }
+
+    .secondary-task {
+      color: #1e293b;
+      font-weight: 700;
+    }
+
+    .task-separator {
+      color: #64748b;
+      font-weight: 700;
+    }
+  </style>
+</head>
+
+
+<body class="text-slate-800 antialiased min-h-screen pb-12">
+
+  <!-- HEADER -->
+
+  <header class="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+
+    <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+
+      <div>
+        <h1 class="font-black text-lg sm:text-xl text-slate-900">
+          🩺 خطة الاستعداد للاختبار
+        </h1>
+
+        <p class="text-xs text-slate-500 mt-1">
+          خطة مذاكرة ومتابعة يومية
+        </p>
+      </div>
+
+
+      <div class="hidden sm:block flex-1 max-w-xs">
+
+        <div class="flex justify-between text-xs font-bold mb-1">
+          <span>الإنجاز</span>
+          <span id="header-progress-text">0%</span>
+        </div>
+
+        <div class="h-2 bg-slate-200 rounded-full overflow-hidden">
+          <div
+            id="header-progress-bar"
+            class="h-full bg-teal-600 rounded-full transition-all"
+            style="width:0%"
+          ></div>
+        </div>
+
+      </div>
+
+
+      <div class="relative">
+
+        <button
+          onclick="toggleMenu()"
+          class="w-10 h-10 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 flex items-center justify-center text-2xl font-black"
+          aria-label="القائمة"
+        >
+          ☰
+        </button>
+
+
+        <div
+          id="menu"
+          class="hidden absolute left-0 top-12 w-56 bg-white border border-slate-200 rounded-2xl shadow-xl overflow-hidden menu-animation"
+        >
+
+          <button
+            onclick="showPage('home')"
+            class="w-full text-right px-4 py-3 hover:bg-slate-50 font-bold"
+          >
+            🏠 الصفحة الرئيسية
+          </button>
+
+
+          <button
+            onclick="showPage('plan')"
+            class="w-full text-right px-4 py-3 hover:bg-slate-50 font-bold"
+          >
+            📋 الخطة
+          </button>
+
+
+          <button
+            onclick="showPage('sources')"
+            class="w-full text-right px-4 py-3 hover:bg-slate-50 font-bold"
+          >
+            📚 المصادر
+          </button>
+
+
+          <a
+            href="https://t.me/Firas_H21"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="w-full text-right px-4 py-3 hover:bg-slate-50 font-bold flex items-center gap-2"
+          >
+            💬 الدعم والملاحظات
+          </a>
+
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <div class="sm:hidden px-4 pb-3">
+
+      <div class="flex justify-between text-xs font-bold mb-1">
+        <span>الإنجاز</span>
+        <span id="mobile-progress-text">0%</span>
+      </div>
+
+      <div class="h-2 bg-slate-200 rounded-full overflow-hidden">
+
+        <div
+          id="mobile-progress-bar"
+          class="h-full bg-teal-600 rounded-full transition-all"
+          style="width:0%"
+        ></div>
+
+      </div>
+
+    </div>
+
+  </header>
+
+
+  <!-- MAIN -->
+
+  <main class="max-w-5xl mx-auto px-4 mt-6">
+
+
+    <!-- HOME -->
+
+    <section id="home-page" class="space-y-6">
+
+
+      <section class="bg-gradient-to-l from-teal-700 to-teal-600 text-white rounded-3xl p-6 shadow-sm">
+
+        <p class="text-teal-100 text-sm font-bold mb-2">
+          لوحة المتابعة
+        </p>
+
+        <h2 class="text-2xl sm:text-3xl font-black">
+          أهلاً بك في خطة الاستعداد 🩺
+        </h2>
+
+        <p class="text-teal-50 mt-2 text-sm leading-7">
+          تابع إنجازك اليومي، واعرف المتبقي من الخطة وموعد الاختبار.
+        </p>
+
+      </section>
+
+
+      <!-- الإحصائيات -->
+
+      <section class="grid grid-cols-2 md:grid-cols-5 gap-3">
+
+
+        <div class="dashboard-card bg-white border border-slate-200 rounded-2xl p-4 shadow-sm">
+
+          <p class="text-xs text-slate-500 font-bold">
+            إنجاز الخطة
+          </p>
+
+          <p
+            id="dashboard-progress"
+            class="text-2xl font-black text-teal-700 mt-2"
+          >
+            0%
+          </p>
+
+        </div>
+
+
+        <div class="dashboard-card bg-white border border-slate-200 rounded-2xl p-4 shadow-sm">
+
+          <p class="text-xs text-slate-500 font-bold">
+            المهام المكتملة
+          </p>
+
+          <p
+            id="dashboard-completed"
+            class="text-2xl font-black text-slate-900 mt-2"
+          >
+            0
+          </p>
+
+        </div>
+
+
+        <div class="dashboard-card bg-white border border-slate-200 rounded-2xl p-4 shadow-sm">
+
+          <p class="text-xs text-slate-500 font-bold">
+            المتبقي
+          </p>
+
+          <p
+            id="dashboard-remaining"
+            class="text-2xl font-black text-orange-600 mt-2"
+          >
+            0
+          </p>
+
+        </div>
+
+
+        <div class="dashboard-card bg-white border border-slate-200 rounded-2xl p-4 shadow-sm">
+
+          <p class="text-xs text-slate-500 font-bold">
+            إجمالي المهام
+          </p>
+
+          <p
+            id="dashboard-total"
+            class="text-2xl font-black text-slate-900 mt-2"
+          >
+            0
+          </p>
+
+        </div>
+
+
+        <div class="dashboard-card bg-white border border-slate-200 rounded-2xl p-4 shadow-sm">
+
+          <p class="text-xs text-slate-500 font-bold">
+            👁️ عدد الزيارات
+          </p>
+
+          <p
+            id="dashboard-visits"
+            class="text-2xl font-black text-indigo-600 mt-2"
+          >
+            0
+          </p>
+
+        </div>
+
+      </section>
+
+
+      <!-- العد التنازلي -->
+
+      <section class="grid md:grid-cols-2 gap-4">
+
+        <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">
+
+          <p class="text-sm text-slate-500 font-bold">
+            المتبقي لإنهاء الخطة
+          </p>
+
+          <p
+            id="days-to-plan"
+            class="text-3xl font-black text-slate-900 mt-2"
+          >
+            -
+          </p>
+
+          <p
+            id="plan-end-dashboard"
+            class="text-xs text-slate-500 mt-2"
+          >
+            -
+          </p>
+
+        </div>
+
+
+        <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">
+
+          <p class="text-sm text-slate-500 font-bold">
+            المتبقي على الاختبار
+          </p>
+
+          <p
+            id="days-to-exam"
+            class="text-3xl font-black text-teal-700 mt-2"
+          >
+            -
+          </p>
+
+          <p
+            id="exam-date-dashboard"
+            class="text-xs text-slate-500 mt-2"
+          >
+            -
+          </p>
+
+        </div>
+
+      </section>
+
+
+      <!-- الوضع الحالي -->
+
+      <section class="bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden">
+
+        <div class="p-5 border-b border-slate-100">
+
+          <h2 class="font-black text-lg">
+            📍 وضعك الحالي
+          </h2>
+
+        </div>
+
+
+        <div class="grid sm:grid-cols-2 gap-4 p-5">
+
+          <div>
+
+            <p class="text-xs text-slate-500 font-bold">
+              المرحلة الحالية
+            </p>
+
+            <p
+              id="dashboard-phase"
+              class="font-black text-slate-900 mt-1"
+            >
+              -
+            </p>
+
+          </div>
+
+
+          <div>
+
+            <p class="text-xs text-slate-500 font-bold">
+              المادة الحالية
+            </p>
+
+            <p
+              id="dashboard-subject"
+              class="font-black text-slate-900 mt-1"
+            >
+              -
+            </p>
+
+          </div>
+
+
+          <div>
+
+            <p class="text-xs text-slate-500 font-bold">
+              تاريخ اليوم
+            </p>
+
+            <p
+              id="dashboard-today"
+              class="font-black text-slate-900 mt-1"
+            >
+              -
+            </p>
+
+          </div>
+
+
+          <div>
+
+            <p class="text-xs text-slate-500 font-bold">
+              بداية الخطة
+            </p>
+
+            <p
+              id="dashboard-start"
+              class="font-black text-slate-900 mt-1"
+            >
+              -
+            </p>
+
+          </div>
+
+        </div>
+
+      </section>
+
+
+      <!-- التواريخ -->
+
+      <section class="bg-white border border-slate-200 rounded-2xl shadow-sm p-5">
+
+        <h2 class="font-black text-lg mb-4">
+          📅 تواريخ الخطة
+        </h2>
+
+
+        <div class="grid sm:grid-cols-2 gap-4">
+
+          <div>
+
+            <label class="block text-sm font-bold mb-2">
+              تاريخ بداية الخطة
+            </label>
+
+            <input
+              type="date"
+              id="start-date"
+              class="date-input w-full border border-slate-300 rounded-xl px-3 py-2.5 outline-none focus:ring-2 focus:ring-teal-500"
+              onchange="changeStartDate()"
+            >
+
+          </div>
+
+
+          <div>
+
+            <label class="block text-sm font-bold mb-2">
+              موعد الاختبار المتوقع
+            </label>
+
+            <input
+              type="date"
+              id="exam-date-input"
+              class="date-input w-full border border-slate-300 rounded-xl px-3 py-2.5 outline-none focus:ring-2 focus:ring-teal-500"
+              onchange="changeExamDate()"
+            >
+
+          </div>
+
+        </div>
+
+
+        <!-- إعدادات الجدول المرن -->
+        <div class="mt-5 pt-5 border-t border-slate-100">
+          <h3 class="font-black text-base mb-3">⚙️ إعدادات توزيع الخطة</h3>
+
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label for="rest-day" class="block text-sm font-bold mb-2">يوم الراحة الأسبوعي</label>
+              <select id="rest-day" class="w-full border border-slate-300 rounded-xl px-3 py-2.5 bg-white outline-none focus:ring-2 focus:ring-teal-500">
+                <option value="5">الجمعة (افتراضي)</option>
+                <option value="0">الأحد</option>
+                <option value="1">الاثنين</option>
+                <option value="2">الثلاثاء</option>
+                <option value="3">الأربعاء</option>
+                <option value="4">الخميس</option>
+                <option value="6">السبت</option>
+                <option value="none">بدون يوم راحة</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="stage-ratio" class="block text-sm font-bold mb-2">توزيع وقت التحضير</label>
+              <select id="stage-ratio" class="w-full border border-slate-300 rounded-xl px-3 py-2.5 bg-white outline-none focus:ring-2 focus:ring-teal-500">
+                <option value="60-40">المرحلة الأولى 60% — الثانية 40%</option>
+                <option value="50-50">المرحلة الأولى 50% — الثانية 50%</option>
+                <option value="65-35">المرحلة الأولى 65% — الثانية 35%</option>
+                <option value="70-30">المرحلة الأولى 70% — الثانية 30%</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="mt-3 bg-amber-50 border border-amber-100 text-amber-900 rounded-xl p-3 text-sm leading-7">
+            <strong>آخر 30 يومًا قبل الاختبار:</strong>
+            تُخصص للتجميعات، ومراجعة الأخطاء، ومحاكاة الاختبارات. ويُستثنى يوم الراحة الأسبوعي من المهام اليومية.
+          </div>
+
+          <div class="mt-3 flex flex-col sm:flex-row sm:items-center gap-3">
+            <button onclick="savePlanSettings()" class="bg-teal-700 hover:bg-teal-800 text-white font-black px-5 py-2.5 rounded-xl transition">
+              حفظ الإعدادات وإعادة توزيع الخطة
+            </button>
+            <p id="settings-feedback" class="text-xs text-slate-500" aria-live="polite"></p>
+          </div>
+        </div>
+
+        <div
+          id="plan-summary"
+          class="mt-4 text-sm text-slate-600 leading-7"
+        ></div>
+
+
+        <div
+          id="countdown"
+          class="mt-3 bg-teal-50 border border-teal-100 text-teal-800 rounded-xl p-3 font-bold"
+        ></div>
+
+      </section>
+
+
+      <section class="flex justify-center">
+
+        <button
+          onclick="resetAllProgress()"
+          class="text-sm font-bold text-red-600 border border-red-200 bg-red-50 hover:bg-red-100 px-5 py-2.5 rounded-xl"
+        >
+          إعادة تعيين إنجاز المهام
+        </button>
+
+      </section>
+
+    </section>
+
+
+    <!-- PLAN -->
+
+    <section id="plan-page" class="hidden space-y-6">
+
+
+      <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">
+
+        <h2 class="text-xl font-black">
+          📋 خطة المذاكرة
+        </h2>
+
+        <p class="text-sm text-slate-500 mt-2 leading-7">
+          اضغط على مربع الإنجاز بعد إنهاء كل مهمة. سيتم حفظ تقدمك تلقائيًا.
+        </p>
+
+      </div>
+
+
+      <!-- المرحلة الأولى -->
+
+      <section>
+
+        <div class="mb-4">
+
+          <span class="inline-block bg-teal-100 text-teal-800 text-xs font-black px-3 py-1.5 rounded-full">
+            المرحلة الأولى
+          </span>
+
+          <h2 class="text-2xl font-black mt-2">
+            المواد الأساسية
+          </h2>
+
+        </div>
+
+
+        <!-- MEDICINE -->
+
+        <div
+          id="medicine-section"
+          class="section-card bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden mb-5"
+        >
+
+          <div class="p-5 bg-teal-50 border-b border-teal-100">
+
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+
+              <div>
+
+                <h3 class="text-xl font-black">
+                  🩺 الباطنة
+                </h3>
+
+                <p class="text-sm text-slate-500 mt-1">
+                  37 محاضرة موزعة حسب مدة الخطة + MG / GB
+                </p>
+
+              </div>
+
+
+              <a
+                href="https://t.me/SMLE_medicine"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="source-link inline-flex items-center justify-center gap-2 bg-white border border-teal-200 text-teal-700 px-4 py-2 rounded-xl text-sm font-black"
+              >
+                📚 Review Team ↗
+              </a>
+
+            </div>
+
+          </div>
+
+
+          <div
+            id="medicine-tasks"
+            class="divide-y divide-slate-100"
+          ></div>
+
+        </div>
+
+
+        <!-- SURGERY -->
+
+        <div
+          id="surgery-section"
+          class="section-card bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden mb-5"
+        >
+
+          <div class="p-5 bg-blue-50 border-b border-blue-100">
+
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+
+              <div>
+
+                <h3 class="text-xl font-black">
+                  🔪 الجراحة
+                </h3>
+
+                <p class="text-sm text-slate-500 mt-1">
+                  89 صفحة موزعة حسب مدة الخطة + MG / GB
+                </p>
+
+              </div>
+
+
+              <a
+                href="https://t.me/SurgeryByHamoud"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="source-link inline-flex items-center justify-center gap-2 bg-white border border-blue-200 text-blue-700 px-4 py-2 rounded-xl text-sm font-black"
+              >
+                📚 حمود ↗
+              </a>
+
+            </div>
+
+          </div>
+
+
+          <div
+            id="surgery-tasks"
+            class="divide-y divide-slate-100"
+          ></div>
+
+        </div>
+
+
+        <!-- OBGYN -->
+
+        <div
+          id="obgyn-section"
+          class="section-card bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden mb-5"
+        >
+
+          <div class="p-5 bg-pink-50 border-b border-pink-100">
+
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+
+              <div>
+
+                <h3 class="text-xl font-black">
+                  🤰 النساء والولادة
+                </h3>
+
+                <p class="text-sm text-slate-500 mt-1">
+                  30 موضوعًا موزعة حسب مدة الخطة + MG / GB
+                </p>
+
+              </div>
+
+
+              <a
+                href="https://t.me/WafaOBGYN"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="source-link inline-flex items-center justify-center gap-2 bg-white border border-pink-200 text-pink-700 px-4 py-2 rounded-xl text-sm font-black"
+              >
+                📚 وفاء ↗
+              </a>
+
+            </div>
+
+          </div>
+
+
+          <div
+            id="obgyn-tasks"
+            class="divide-y divide-slate-100"
+          ></div>
+
+        </div>
+
+
+        <!-- PEDIATRICS -->
+
+        <div
+          id="pediatrics-section"
+          class="section-card bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden mb-5"
+        >
+
+          <div class="p-5 bg-purple-50 border-b border-purple-100">
+
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+
+              <div>
+
+                <h3 class="text-xl font-black">
+                  👶 الأطفال
+                </h3>
+
+                <p class="text-sm text-slate-500 mt-1">
+                  30 موضوعًا موزعة حسب مدة الخطة + MG / GB
+                </p>
+
+              </div>
+
+
+              <a
+                href="https://t.me/smlepaediatrics"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="source-link inline-flex items-center justify-center gap-2 bg-white border border-purple-200 text-purple-700 px-4 py-2 rounded-xl text-sm font-black"
+              >
+                📚 مهدي ↗
+              </a>
+
+            </div>
+
+          </div>
+
+
+          <div
+            id="pediatrics-tasks"
+            class="divide-y divide-slate-100"
+          ></div>
+
+        </div>
+
+      </section>
+
+
+      <!-- MONTH 3 -->
+
+      <section>
+
+        <div class="mb-4">
+
+          <span class="inline-block bg-orange-100 text-orange-800 text-xs font-black px-3 py-1.5 rounded-full">
+            المرحلة الثانية
+          </span>
+
+          <h2 class="text-2xl font-black mt-2">
+            التجميع والتثبيت
+          </h2>
+
+          <p class="text-sm text-slate-500 mt-1">
+            MG / GB + 200 Anki يوميًا حسب توزيع الأيام المتاح
+          </p>
+
+        </div>
+
+
+        <div class="bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden">
+
+          <div class="p-5 bg-orange-50 border-b border-orange-100">
+
+            <h3 class="text-xl font-black">
+              🧠 مراجعة وتثبيت
+            </h3>
+
+            <p class="text-sm text-slate-500 mt-1">
+              مهمتان يوميًا: MG / GB + 200 Anki
+            </p>
+
+          </div>
+
+
+          <div
+            id="consolidation-tasks"
+            class="divide-y divide-slate-100"
+          ></div>
+
+        </div>
+
+      </section>
+
+
+      <!-- MONTH 4 -->
+
+      <section>
+
+        <div class="mb-4">
+
+          <span class="inline-block bg-indigo-100 text-indigo-800 text-xs font-black px-3 py-1.5 rounded-full">
+            آخر 30 يومًا قبل الاختبار
+          </span>
+
+          <h2 class="text-2xl font-black mt-2">
+            التجميعات ومراجعة الأخطاء
+          </h2>
+
+        </div>
+
+
+        <div class="bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden">
+
+          <div class="p-5 bg-indigo-50 border-b border-indigo-100">
+
+            <h3 class="text-xl font-black">
+              📝 تجميعات + مراجعة الأخطاء
+            </h3>
+
+            <p class="text-sm text-slate-500 mt-1">
+              التجميعات ومراجعة الأخطاء يوميًا، ومحاكاة اختبار بصورة دورية خلال آخر 30 يومًا
+            </p>
+
+          </div>
+
+
+          <div
+            id="simulations-tasks"
+            class="divide-y divide-slate-100"
+          ></div>
+
+        </div>
+
+      </section>
+
+    </section>
+
+
+    <!-- SOURCES -->
+
+    <section id="sources-page" class="hidden space-y-6">
+
+
+      <div class="bg-gradient-to-l from-slate-900 to-slate-800 text-white rounded-3xl p-6 shadow-sm">
+
+        <p class="text-slate-300 text-sm font-bold mb-2">
+          📚 مكتبة المصادر
+        </p>
+
+        <h2 class="text-2xl sm:text-3xl font-black">
+          مصادر الخطة
+        </h2>
+
+        <p class="text-slate-300 text-sm mt-2 leading-7">
+          جميع المصادر المستخدمة في الخطة مرتبة حسب المادة.
+        </p>
+
+      </div>
+
+
+      <!-- المصادر الأساسية -->
+
+      <div class="grid sm:grid-cols-2 gap-4">
+
+
+        <!-- MEDICINE -->
+
+        <a
+          href="https://t.me/SMLE_medicine"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm hover:shadow-md transition block"
+        >
+
+          <div class="flex items-start justify-between gap-3">
+
+            <div>
+
+              <div class="text-3xl mb-3">
+                🩺
+              </div>
+
+              <h3 class="font-black text-lg">
+                Review Team
+              </h3>
+
+              <p class="text-sm text-slate-500 mt-1">
+                مصدر الباطنة
+              </p>
+
+            </div>
+
+            <span class="text-teal-600 font-black">
+              ↗
+            </span>
+
+          </div>
+
+          <p class="text-xs text-slate-400 mt-4">
+            Telegram
+          </p>
+
+        </a>
+
+
+        <!-- OBGYN -->
+
+        <a
+          href="https://t.me/WafaOBGYN"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm hover:shadow-md transition block"
+        >
+
+          <div class="flex items-start justify-between gap-3">
+
+            <div>
+
+              <div class="text-3xl mb-3">
+                🤰
+              </div>
+
+              <h3 class="font-black text-lg">
+                وفاء
+              </h3>
+
+              <p class="text-sm text-slate-500 mt-1">
+                مصدر النساء والولادة
+              </p>
+
+            </div>
+
+            <span class="text-pink-600 font-black">
+              ↗
+            </span>
+
+          </div>
+
+          <p class="text-xs text-slate-400 mt-4">
+            Telegram
+          </p>
+
+        </a>
+
+
+        <!-- SURGERY -->
+
+        <a
+          href="https://t.me/SurgeryByHamoud"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm hover:shadow-md transition block"
+        >
+
+          <div class="flex items-start justify-between gap-3">
+
+            <div>
+
+              <div class="text-3xl mb-3">
+                🔪
+              </div>
+
+              <h3 class="font-black text-lg">
+                حمود
+              </h3>
+
+              <p class="text-sm text-slate-500 mt-1">
+                مصدر الجراحة
+              </p>
+
+            </div>
+
+            <span class="text-blue-600 font-black">
+              ↗
+            </span>
+
+          </div>
+
+          <p class="text-xs text-slate-400 mt-4">
+            Telegram
+          </p>
+
+        </a>
+
+
+        <!-- PEDIATRICS -->
+
+        <a
+          href="https://t.me/smlepaediatrics"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm hover:shadow-md transition block"
+        >
+
+          <div class="flex items-start justify-between gap-3">
+
+            <div>
+
+              <div class="text-3xl mb-3">
+                👶
+              </div>
+
+              <h3 class="font-black text-lg">
+                مهدي
+              </h3>
+
+              <p class="text-sm text-slate-500 mt-1">
+                مصدر الأطفال
+              </p>
+
+            </div>
+
+            <span class="text-purple-600 font-black">
+              ↗
+            </span>
+
+          </div>
+
+          <p class="text-xs text-slate-400 mt-4">
+            Telegram
+          </p>
+
+        </a>
+
+      </div>
+
+
+      <!-- مصادر MG / GB و Anki -->
+
+      <div>
+
+        <div class="mb-4">
+
+          <span class="inline-block bg-orange-100 text-orange-800 text-xs font-black px-3 py-1.5 rounded-full">
+            🧠 مصادر المراجعة
+          </span>
+
+          <h3 class="text-2xl font-black mt-2">
+            MG / GB + Anki
+          </h3>
+
+          <p class="text-sm text-slate-500 mt-1">
+            قنوات تيليجرام الخاصة بالمصادر الإضافية.
+          </p>
+
+        </div>
+
+
+        <div class="grid sm:grid-cols-2 gap-4">
+
+
+          <!-- MG GB -->
+
+          <a
+            href="https://t.me/MGGBETHAR"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="telegram-card block bg-white border border-orange-200 rounded-2xl p-5 shadow-sm hover:shadow-md transition"
+          >
+
+            <div class="flex items-start justify-between gap-3">
+
+              <div>
+
+                <div class="text-3xl mb-3">
+                  📝
+                </div>
+
+                <h3 class="font-black text-lg">
+                  MG & GB
+                </h3>
+
+                <p class="text-sm text-slate-500 mt-1">
+                  أسئلة MG 1&2 + GB
+                </p>
+
+              </div>
+
+              <span class="text-orange-600 font-black text-xl">
+                ↗
+              </span>
+
+            </div>
+
+            <div class="mt-4 bg-orange-500 text-white text-center font-black rounded-xl py-2.5">
+              📲 فتح قناة MG & GB
+            </div>
+
+          </a>
+
+
+          <!-- ANKI -->
+
+          <a
+            href="https://t.me/Ankismleflashcard"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="telegram-card block bg-white border border-indigo-200 rounded-2xl p-5 shadow-sm hover:shadow-md transition"
+          >
+
+            <div class="flex items-start justify-between gap-3">
+
+              <div>
+
+                <div class="text-3xl mb-3">
+                  🧠
+                </div>
+
+                <h3 class="font-black text-lg">
+                  Anki Flashcards
+                </h3>
+
+                <p class="text-sm text-slate-500 mt-1">
+                  فلاش كارد SMLE
+                </p>
+
+              </div>
+
+              <span class="text-indigo-600 font-black text-xl">
+                ↗
+              </span>
+
+            </div>
+
+            <div class="mt-4 bg-indigo-600 text-white text-center font-black rounded-xl py-2.5">
+              📲 فتح قناة Anki
+            </div>
+
+          </a>
+
+        </div>
+
+      </div>
+
+
+      <!-- الوصول السريع -->
+
+      <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">
+
+        <h3 class="font-black text-lg mb-4">
+          🔗 الوصول السريع
+        </h3>
+
+
+        <div class="grid sm:grid-cols-2 gap-3">
+
+          <button
+            onclick="goToSection('medicine-section')"
+            class="text-right bg-slate-50 hover:bg-slate-100 rounded-xl p-4 font-bold"
+          >
+            🩺 الانتقال إلى الباطنة
+          </button>
+
+
+          <button
+            onclick="goToSection('surgery-section')"
+            class="text-right bg-slate-50 hover:bg-slate-100 rounded-xl p-4 font-bold"
+          >
+            🔪 الانتقال إلى الجراحة
+          </button>
+
+
+          <button
+            onclick="goToSection('obgyn-section')"
+            class="text-right bg-slate-50 hover:bg-slate-100 rounded-xl p-4 font-bold"
+          >
+            🤰 الانتقال إلى النساء والولادة
+          </button>
+
+
+          <button
+            onclick="goToSection('pediatrics-section')"
+            class="text-right bg-slate-50 hover:bg-slate-100 rounded-xl p-4 font-bold"
+          >
+            👶 الانتقال إلى الأطفال
+          </button>
+
+        </div>
+
+      </div>
+
+
+      <!-- الدعم -->
+
+      <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">
+
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+
+          <div>
+
+            <h3 class="font-black text-lg">
+              💬 الدعم والملاحظات
+            </h3>
+
+            <p class="text-sm text-slate-500 mt-1 leading-6">
+              عند وجود ملاحظة أو اقتراح لتطوير الخطة، تواصل معي مباشرة عبر تيليجرام.
+            </p>
+
+          </div>
+
+
+          <a
+            href="https://t.me/Firas_H21"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center justify-center gap-2 bg-sky-500 hover:bg-sky-600 text-white font-black px-5 py-3 rounded-xl transition"
+          >
+            ✈️ تواصل عبر تيليجرام
+          </a>
+
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+
+  <!-- FOOTER -->
+
+  <footer class="max-w-5xl mx-auto px-4 mt-10 text-center">
+
+    <p class="text-xs text-slate-400">
+      جميع الحقوق محفوظة لفراس © 2026
+    </p>
+
+  </footer>
+
+
+  <!-- JAVASCRIPT -->
+
+  <script>
+
+    const STORAGE_START_DATE =
+      "exam_plan_start_date";
+
+    const STORAGE_EXAM_DATE =
+      "exam_plan_exam_date";
+
+    const STORAGE_VISIT_COUNT =
+      "exam_plan_visit_count";
+
+    /* إعدادات الجدول المرن */
+    const STORAGE_REST_DAY =
+      "exam_plan_rest_day";
+
+    const STORAGE_STAGE_RATIO =
+      "exam_plan_stage_ratio";
+
+    let planSchedule = {
+      stageOneStart: null,
+      stageTwoStart: null,
+      revisionStart: null,
+      planEnd: null,
+      stageOneEnd: null
+    };
+
+
+    const tasksData = {
+
+      medicine: [],
+
+      surgery: [],
+
+      obgyn: [],
+
+      pediatrics: [],
+
+      consolidation: [],
+
+      simulations: []
+
+    };
+
+
+    /* ==========================================
+       DATE FUNCTIONS
+    ========================================== */
+
+    function parseLocalDate(value) {
+
+      if (!value) return null;
+
+      const parts = value.split("-");
+
+      if (parts.length !== 3) return null;
+
+      return new Date(
+        Number(parts[0]),
+        Number(parts[1]) - 1,
+        Number(parts[2])
+      );
+
+    }
+
+
+    function dateToInputValue(date) {
+
+      const y =
+        date.getFullYear();
+
+      const m =
+        String(date.getMonth() + 1).padStart(2, "0");
+
+      const d =
+        String(date.getDate()).padStart(2, "0");
+
+      return `${y}-${m}-${d}`;
+
+    }
+
+
+    function addDays(date, days) {
+
+      const result =
+        new Date(date);
+
+      result.setDate(
+        result.getDate() + days
+      );
+
+      return result;
+
+    }
+
+
+    function addMonths(date, months) {
+
+      const result =
+        new Date(date);
+
+      const originalDay =
+        result.getDate();
+
+      result.setDate(1);
+
+      result.setMonth(
+        result.getMonth() + months
+      );
+
+      const lastDay =
+        new Date(
+          result.getFullYear(),
+          result.getMonth() + 1,
+          0
+        ).getDate();
+
+      result.setDate(
+        Math.min(originalDay, lastDay)
+      );
+
+      return result;
+
+    }
+
+
+    function formatDate(date) {
+
+      if (!date) return "-";
+
+      return new Intl.DateTimeFormat(
+        "en-GB",
+        {
+          day: "numeric",
+          month: "short",
+          year: "numeric",
+          calendar: "gregory"
+        }
+      ).format(date);
+
+    }
+
+
+    function getToday() {
+
+      const now =
+        new Date();
+
+      return new Date(
+        now.getFullYear(),
+        now.getMonth(),
+        now.getDate()
+      );
+
+    }
+
+
+    function getStartDate() {
+
+      const saved =
+        localStorage.getItem(
+          STORAGE_START_DATE
+        );
+
+      if (saved) {
+
+        const parsed =
+          parseLocalDate(saved);
+
+        if (parsed) return parsed;
+
+      }
+
+      return getToday();
+
+    }
+
+
+    function getExamDate() {
+
+      const saved =
+        localStorage.getItem(
+          STORAGE_EXAM_DATE
+        );
+
+      if (!saved) return null;
+
+      return parseLocalDate(saved);
+
+    }
+
+
+    /* ==========================================
+       BUILD PLAN
+    ========================================== */
+
+    /* النسخة السابقة من بناء الخطة محفوظة أدناه للرجوع إليها دون حذف وظائفها. */
+    function legacyBuildPlan()  {
+
+      Object.keys(tasksData).forEach(
+        key => {
+          tasksData[key] = [];
+        }
+      );
+
+
+      const startDate =
+        getStartDate();
+
+
+      /* =========================
+         MEDICINE
+         37 LECTURES / 15 DAYS
+      ========================= */
+
+      const medicineTotal =
+        37;
+
+      const medicineDays =
+        15;
+
+      const medicineStart =
+        startDate;
+
+
+      for (let i = 0; i < medicineDays; i++) {
+
+        const date =
+          addDays(medicineStart, i);
+
+
+        const startLecture =
+          Math.floor(
+            i * medicineTotal / medicineDays
+          ) + 1;
+
+
+        const endLecture =
+          Math.floor(
+            (i + 1) * medicineTotal / medicineDays
+          );
+
+
+        const lectureCount =
+          endLecture - startLecture + 1;
+
+
+        tasksData.medicine.push({
+
+          id:
+            `medicine_${i + 1}`,
+
+          date,
+
+          /* التعديل الأول */
+          mainTask:
+            `عدد المحاضرات : ${lectureCount}`,
+
+          secondaryTask:
+            "MG / GB",
+
+          type:
+            "medicine"
+
+        });
+
+      }
+
+
+      /* =========================
+         SURGERY
+         89 PAGES / 15 DAYS
+      ========================= */
+
+      const surgeryTotal =
+        89;
+
+      const surgeryDays =
+        15;
+
+      const surgeryStart =
+        addDays(startDate, 15);
+
+
+      for (let i = 0; i < surgeryDays; i++) {
+
+        const date =
+          addDays(surgeryStart, i);
+
+
+        const startPage =
+          Math.floor(
+            i * surgeryTotal / surgeryDays
+          ) + 1;
+
+
+        const endPage =
+          Math.floor(
+            (i + 1) * surgeryTotal / surgeryDays
+          );
+
+
+        tasksData.surgery.push({
+
+          id:
+            `surgery_${i + 1}`,
+
+          date,
+
+          mainTask:
+            `من صفحة ${startPage} إلى صفحة ${endPage}`,
+
+          secondaryTask:
+            "MG / GB",
+
+          type:
+            "surgery"
+
+        });
+
+      }
+
+
+      /* =========================
+         OBGYN
+      ========================= */
+
+      const obgynStart =
+        addDays(startDate, 30);
+
+
+      for (let i = 0; i < 15; i++) {
+
+        const date =
+          addDays(obgynStart, i);
+
+        tasksData.obgyn.push({
+
+          id:
+            `obgyn_${i + 1}`,
+
+          date,
+
+          mainTask:
+            "موضوعين",
+
+          secondaryTask:
+            "MG / GB",
+
+          type:
+            "obgyn"
+
+        });
+
+      }
+
+
+      /* =========================
+         PEDIATRICS
+      ========================= */
+
+      const pediatricsStart =
+        addDays(startDate, 45);
+
+
+      for (let i = 0; i < 15; i++) {
+
+        const date =
+          addDays(pediatricsStart, i);
+
+        tasksData.pediatrics.push({
+
+          id:
+            `pediatrics_${i + 1}`,
+
+          date,
+
+          mainTask:
+            "موضوعين",
+
+          secondaryTask:
+            "MG / GB",
+
+          type:
+            "pediatrics"
+
+        });
+
+      }
+
+
+      /* =========================
+         MONTH 3
+         200 ANKI EVERY DAY
+      ========================= */
+
+      const consolidationStart =
+        addMonths(startDate, 2);
+
+      const consolidationEnd =
+        addMonths(startDate, 3);
+
+
+      let currentDate =
+        new Date(consolidationStart);
+
+      let dayNumber = 1;
+
+
+      while (
+        currentDate < consolidationEnd
+      ) {
+
+        tasksData.consolidation.push({
+
+          id:
+            `con_mg_${dayNumber}`,
+
+          date:
+            new Date(currentDate),
+
+          mainTask:
+            "MG / GB",
+
+          type:
+            "consolidation"
+
+        });
+
+
+        tasksData.consolidation.push({
+
+          id:
+            `con_anki_${dayNumber}`,
+
+          date:
+            new Date(currentDate),
+
+          mainTask:
+            "200 Anki",
+
+          type:
+            "consolidation"
+
+        });
+
+
+        currentDate =
+          addDays(currentDate, 1);
+
+        dayNumber++;
+
+      }
+
+
+      /* =========================
+         MONTH 4
+      ========================= */
+
+      const simulationsStart =
+        addMonths(startDate, 3);
+
+      const simulationsEnd =
+        addMonths(startDate, 4);
+
+
+      currentDate =
+        new Date(simulationsStart);
+
+      dayNumber = 1;
+
+
+      while (
+        currentDate < simulationsEnd
+      ) {
+
+        tasksData.simulations.push({
+
+          id:
+            `simulation_${dayNumber}`,
+
+          date:
+            new Date(currentDate),
+
+          mainTask:
+            "تجميعات + مراجعة الأخطاء",
+
+          type:
+            "simulations"
+
+        });
+
+
+        currentDate =
+          addDays(currentDate, 1);
+
+        dayNumber++;
+
+      }
+
+    }
+
+
+
+    function getSavedRestDay() {
+      const saved = localStorage.getItem(STORAGE_REST_DAY);
+      return saved === null ? "5" : saved;
+    }
+
+
+    function getSavedStageRatio() {
+      return localStorage.getItem(STORAGE_STAGE_RATIO) || "60-40";
+    }
+
+
+    function isRestDay(date) {
+      const restDay = getSavedRestDay();
+      return restDay !== "none" && date.getDay() === Number(restDay);
+    }
+
+
+    function getActiveDates(start, endExclusive) {
+      const dates = [];
+      let current = new Date(start);
+
+      while (current < endExclusive) {
+        if (!isRestDay(current)) {
+          dates.push(new Date(current));
+        }
+        current = addDays(current, 1);
+      }
+
+      return dates;
+    }
+
+
+    function distributeDates(dates, count) {
+      const groups = [];
+      const base = Math.floor(dates.length / count);
+      const remainder = dates.length % count;
+      let offset = 0;
+
+      for (let i = 0; i < count; i++) {
+        const size = base + (i < remainder ? 1 : 0);
+        groups.push(dates.slice(offset, offset + size));
+        offset += size;
+      }
+
+      return groups;
+    }
+
+
+    function createSubjectTasks(subjectKey, dates, totalUnits, unitLabel) {
+      const result = [];
+      const days = dates.length;
+
+      if (!days) return result;
+
+      for (let i = 0; i < days; i++) {
+        const firstUnit = Math.floor(i * totalUnits / days) + 1;
+        const lastUnit = Math.floor((i + 1) * totalUnits / days);
+        const unitCount = Math.max(0, lastUnit - firstUnit + 1);
+        let mainTask = "مراجعة وتثبيت";
+
+        if (unitCount > 0) {
+          if (subjectKey === "medicine") {
+            mainTask = `عدد المحاضرات : ${unitCount}`;
+          } else if (subjectKey === "surgery") {
+            mainTask = `من صفحة ${firstUnit} إلى صفحة ${lastUnit}`;
+          } else {
+            mainTask = `من الموضوع ${firstUnit} إلى الموضوع ${lastUnit}`;
+          }
+        }
+
+        result.push({
+          id: `${subjectKey}_${i + 1}`,
+          date: dates[i],
+          mainTask,
+          secondaryTask: "MG / GB",
+          type: subjectKey
+        });
+      }
+
+      return result;
+    }
+
+
+    function buildPlan() {
+      Object.keys(tasksData).forEach(key => {
+        tasksData[key] = [];
+      });
+
+      const startDate = getStartDate();
+      const examDate = getExamDate();
+
+      /* عند عدم إدخال موعد الاختبار، تبقى مدة الخطة الافتراضية أربعة أشهر. */
+      const planEnd = examDate || addMonths(startDate, 4);
+      const revisionStart = addDays(planEnd, -30);
+
+      planSchedule = {
+        stageOneStart: new Date(startDate),
+        stageTwoStart: null,
+        revisionStart: new Date(revisionStart),
+        planEnd: new Date(planEnd),
+        stageOneEnd: null
+      };
+
+      /* الأيام التحضيرية قبل آخر 30 يومًا، بعد استبعاد يوم الراحة. */
+      const preparationDates = getActiveDates(startDate, revisionStart);
+      const ratioParts = getSavedStageRatio().split("-").map(Number);
+      const stageOneRatio = ratioParts[0] || 60;
+      const stageOneDays = Math.round(preparationDates.length * stageOneRatio / 100);
+      const stageTwoDays = preparationDates.length - stageOneDays;
+      const stageOneDates = preparationDates.slice(0, stageOneDays);
+      const stageTwoDates = preparationDates.slice(stageOneDays);
+
+      planSchedule.stageTwoStart = stageTwoDates.length
+        ? new Date(stageTwoDates[0])
+        : (stageOneDates.length ? addDays(stageOneDates[stageOneDates.length - 1], 1) : new Date(startDate));
+      planSchedule.stageOneEnd = stageOneDates.length
+        ? new Date(stageOneDates[stageOneDates.length - 1])
+        : null;
+
+      /* المرحلة الأولى: توزيع المواد الأربع بالتساوي على أيامها المتاحة. */
+      const subjectGroups = distributeDates(stageOneDates, 4);
+      tasksData.medicine = createSubjectTasks("medicine", subjectGroups[0], 37, "محاضرة");
+      tasksData.surgery = createSubjectTasks("surgery", subjectGroups[1], 89, "صفحة");
+      tasksData.obgyn = createSubjectTasks("obgyn", subjectGroups[2], 30, "موضوع");
+      tasksData.pediatrics = createSubjectTasks("pediatrics", subjectGroups[3], 30, "موضوع");
+
+      /* المرحلة الثانية: مهمة MG / GB و200 بطاقة Anki في كل يوم دراسي. */
+      stageTwoDates.forEach((date, index) => {
+        const dayNumber = index + 1;
+        tasksData.consolidation.push({
+          id: `con_mg_${dayNumber}`,
+          date: new Date(date),
+          mainTask: "MG / GB",
+          type: "consolidation"
+        });
+        tasksData.consolidation.push({
+          id: `con_anki_${dayNumber}`,
+          date: new Date(date),
+          mainTask: "200 Anki",
+          type: "consolidation"
+        });
+      });
+
+      /* آخر 30 يومًا: تجميعات ومراجعة أخطاء يوميًا، ومحاكاة أسبوعية. */
+      const revisionDates = getActiveDates(revisionStart, planEnd);
+      revisionDates.forEach((date, index) => {
+        const dayNumber = index + 1;
+        tasksData.simulations.push({
+          id: `simulation_${dayNumber}`,
+          date: new Date(date),
+          mainTask: "حل تجميعات",
+          type: "simulations"
+        });
+        tasksData.simulations.push({
+          id: `error_review_${dayNumber}`,
+          date: new Date(date),
+          mainTask: "مراجعة الأخطاء وتحديث سجل الأخطاء",
+          type: "simulations"
+        });
+
+        /* محاكاة اختبار كل سبعة أيام دراسة. */
+        if (dayNumber % 7 === 0 || index === revisionDates.length - 1) {
+          const mockNumber = Math.ceil(dayNumber / 7);
+          tasksData.simulations.push({
+            id: `mock_exam_${mockNumber}`,
+            date: new Date(date),
+            mainTask: "محاكاة اختبار ومراجعة النتيجة",
+            type: "simulations"
+          });
+        }
+      });
+
+      /* تحديث وصف الفترات بما يتوافق مع الجدول الناتج. */
+      const consolidationDescription = document.querySelector("#plan-page section:nth-of-type(2) .mb-4 p");
+      if (consolidationDescription) {
+        consolidationDescription.textContent = `MG / GB + 200 Anki يوميًا لمدة ${stageTwoDays} يوم دراسة`;
+      }
+
+      const simulationsDescription = document.querySelector("#plan-page section:nth-of-type(3) .mb-4 p");
+      if (simulationsDescription) {
+        simulationsDescription.textContent = `آخر 30 يومًا قبل الاختبار — ${revisionDates.length} يوم دراسة بعد استبعاد يوم الراحة`;
+      }
+
+      const feedback = document.getElementById("settings-feedback");
+      if (feedback) {
+        feedback.textContent = `تم توزيع ${stageOneDays} يومًا للمرحلة الأولى، و${stageTwoDays} يومًا للمرحلة الثانية، مع تخصيص آخر 30 يومًا للمراجعة.`;
+      }
+    }
+
+
+    /* ==========================================
+       RENDER TASK LIST
+       التعديل الثاني:
+       تمييز المهمة الأساسية باللون الأحمر
+    ========================================== */
+
+    function renderTaskList(
+      containerId,
+      tasks
+    ) {
+
+      const container =
+        document.getElementById(
+          containerId
+        );
+
+      if (!container) return;
+
+
+      container.innerHTML = "";
+
+
+      tasks.forEach(task => {
+
+        const checked =
+          localStorage.getItem(
+            task.id
+          ) === "true";
+
+
+        const wrapper =
+          document.createElement("div");
+
+        wrapper.className =
+          "flex items-center gap-3 p-4 hover:bg-slate-50 transition";
+
+
+        const checkbox =
+          document.createElement("input");
+
+        checkbox.type =
+          "checkbox";
+
+        checkbox.id =
+          task.id;
+
+        checkbox.checked =
+          checked;
+
+        checkbox.className =
+          "custom-checkbox appearance-none w-5 h-5 shrink-0 rounded-md border-2 border-slate-300 cursor-pointer relative";
+
+
+        const content =
+          document.createElement("div");
+
+        content.className =
+          "flex-1 min-w-0";
+
+
+        const label =
+          document.createElement("label");
+
+        label.htmlFor =
+          task.id;
+
+        label.className =
+          "block font-bold cursor-pointer text-sm sm:text-base transition-all";
+
+
+        /* إنشاء النص مع تمييز المهمة الأساسية */
+
+        const mainSpan =
+          document.createElement("span");
+
+        mainSpan.className =
+          "main-task";
+
+        mainSpan.textContent =
+          task.mainTask;
+
+
+        label.appendChild(mainSpan);
+
+
+        if (task.secondaryTask) {
+
+          const separator =
+            document.createElement("span");
+
+          separator.className =
+            "task-separator";
+
+          separator.textContent =
+            " + ";
+
+
+          const secondarySpan =
+            document.createElement("span");
+
+          secondarySpan.className =
+            "secondary-task";
+
+          secondarySpan.textContent =
+            task.secondaryTask;
+
+
+          label.appendChild(separator);
+
+          label.appendChild(secondarySpan);
+
+        }
+
+
+        /* إذا كانت المهمة مكتملة عند فتح الصفحة */
+
+        if (checked) {
+
+          label.classList.add(
+            "line-through",
+            "text-slate-400"
+          );
+
+          mainSpan.classList.remove(
+            "main-task"
+          );
+
+          secondarySpanSafe(
+            label
+          );
+
+        }
+
+
+        const date =
+          document.createElement("p");
+
+        date.className =
+          "text-xs text-slate-400 mt-1";
+
+
+        date.textContent =
+          formatDate(task.date);
+
+
+        checkbox.onclick =
+          () => {
+
+            localStorage.setItem(
+              task.id,
+              checkbox.checked
+                ? "true"
+                : "false"
+            );
+
+
+            if (checkbox.checked) {
+
+              label.classList.add(
+                "line-through",
+                "text-slate-400"
+              );
+
+              mainSpan.classList.remove(
+                "main-task"
+              );
+
+            } else {
+
+              label.classList.remove(
+                "line-through",
+                "text-slate-400"
+              );
+
+              mainSpan.classList.add(
+                "main-task"
+              );
+
+            }
+
+
+            updateAll();
+
+          };
+
+
+        content.appendChild(label);
+
+        content.appendChild(date);
+
+        wrapper.appendChild(checkbox);
+
+        wrapper.appendChild(content);
+
+        container.appendChild(wrapper);
+
+      });
+
+    }
+
+
+    /* إعادة تفعيل لون المهمة الأساسية عند عدم اكتمالها */
+    function secondarySpanSafe(label) {
+
+      const spans =
+        label.querySelectorAll("span");
+
+      spans.forEach(span => {
+
+        if (
+          span.classList.contains(
+            "secondary-task"
+          )
+        ) {
+
+          span.classList.add(
+            "text-slate-400"
+          );
+
+        }
+
+      });
+
+    }
+
+
+    function renderTasks() {
+
+      renderTaskList(
+        "medicine-tasks",
+        tasksData.medicine
+      );
+
+
+      renderTaskList(
+        "surgery-tasks",
+        tasksData.surgery
+      );
+
+
+      renderTaskList(
+        "obgyn-tasks",
+        tasksData.obgyn
+      );
+
+
+      renderTaskList(
+        "pediatrics-tasks",
+        tasksData.pediatrics
+      );
+
+
+      renderTaskList(
+        "consolidation-tasks",
+        tasksData.consolidation
+      );
+
+
+      renderTaskList(
+        "simulations-tasks",
+        tasksData.simulations
+      );
+
+    }
+
+
+    /* ==========================================
+       TOGGLE TASK
+    ========================================== */
+
+    function toggleTask(id) {
+
+      const checkbox =
+        document.getElementById(id);
+
+
+      localStorage.setItem(
+        id,
+        checkbox.checked
+          ? "true"
+          : "false"
+      );
+
+
+      updateAll();
+
+    }
+
+
+    /* ==========================================
+       PROGRESS
+    ========================================== */
+
+    function getAllTasks() {
+
+      return [
+
+        ...tasksData.medicine,
+
+        ...tasksData.surgery,
+
+        ...tasksData.obgyn,
+
+        ...tasksData.pediatrics,
+
+        ...tasksData.consolidation,
+
+        ...tasksData.simulations
+
+      ];
+
+    }
+
+
+    function getProgress() {
+
+      const allTasks =
+        getAllTasks();
+
+
+      const total =
+        allTasks.length;
+
+
+      const completed =
+        allTasks.filter(
+          task =>
+            localStorage.getItem(
+              task.id
+            ) === "true"
+        ).length;
+
+
+      const percentage =
+        total === 0
+          ? 0
+          : Math.round(
+              (completed / total) * 100
+            );
+
+
+      return {
+
+        total,
+
+        completed,
+
+        remaining:
+          total - completed,
+
+        percentage
+
+      };
+
+    }
+
+
+    function updateProgressUI() {
+
+      const progress =
+        getProgress();
+
+
+      document.getElementById(
+        "header-progress-text"
+      ).textContent =
+        `${progress.percentage}%`;
+
+
+      document.getElementById(
+        "header-progress-bar"
+      ).style.width =
+        `${progress.percentage}%`;
+
+
+      document.getElementById(
+        "mobile-progress-text"
+      ).textContent =
+        `${progress.percentage}%`;
+
+
+      document.getElementById(
+        "mobile-progress-bar"
+      ).style.width =
+        `${progress.percentage}%`;
+
+
+      document.getElementById(
+        "dashboard-progress"
+      ).textContent =
+        `${progress.percentage}%`;
+
+
+      document.getElementById(
+        "dashboard-completed"
+      ).textContent =
+        progress.completed;
+
+
+      document.getElementById(
+        "dashboard-remaining"
+      ).textContent =
+        progress.remaining;
+
+
+      document.getElementById(
+        "dashboard-total"
+      ).textContent =
+        progress.total;
+
+    }
+
+
+    /* ==========================================
+       VISIT COUNTER
+    ========================================== */
+
+    function updateVisitCounter() {
+
+      let visits =
+        parseInt(
+          localStorage.getItem(
+            STORAGE_VISIT_COUNT
+          ) || "0",
+          10
+        );
+
+
+      visits++;
+
+
+      localStorage.setItem(
+        STORAGE_VISIT_COUNT,
+        visits
+      );
+
+
+      const counter =
+        document.getElementById(
+          "dashboard-visits"
+        );
+
+
+      if (counter) {
+
+        counter.textContent =
+          visits.toLocaleString("en-US");
+
+      }
+
+    }
+
+
+    /* ==========================================
+       PLAN SUMMARY
+    ========================================== */
+
+    function getPlanEndDate() {
+      if (planSchedule && planSchedule.planEnd) {
+        return addDays(planSchedule.planEnd, -1);
+      }
+
+      const allTasks = getAllTasks();
+      if (!allTasks.length) return null;
+      return allTasks[allTasks.length - 1].date;
+    }
+
+
+    function updatePlanSummary() {
+
+      const startDate =
+        getStartDate();
+
+
+      const planEnd =
+        getPlanEndDate();
+
+
+      const examDate =
+        getExamDate();
+
+
+      document.getElementById(
+        "dashboard-start"
+      ).textContent =
+        formatDate(startDate);
+
+
+      document.getElementById(
+        "plan-end-dashboard"
+      ).textContent =
+        planEnd
+          ? `نهاية الخطة: ${formatDate(planEnd)}`
+          : "-";
+
+
+      document.getElementById(
+        "exam-date-dashboard"
+      ).textContent =
+        examDate
+          ? `موعد الاختبار: ${formatDate(examDate)}`
+          : "لم يتم تحديد موعد الاختبار";
+
+
+      document.getElementById(
+        "dashboard-today"
+      ).textContent =
+        formatDate(getToday());
+
+
+      document.getElementById(
+        "plan-summary"
+      ).innerHTML = `
+
+        <div>
+          <strong>بداية الخطة:</strong>
+          ${formatDate(startDate)}
+        </div>
+
+        <div>
+          <strong>نهاية الخطة:</strong>
+          ${formatDate(planEnd)}
+        </div>
+
+        <div>
+          <strong>مدة الخطة:</strong>
+          ${Math.max(0, Math.ceil((planEnd - startDate) / (1000 * 60 * 60 * 24)))} يومًا تقريبًا
+        </div>
+        <div>
+          <strong>توزيع التحضير:</strong>
+          ${getSavedStageRatio().replace("-", "% / ")}٪
+        </div>
+        <div>
+          <strong>يوم الراحة:</strong>
+          ${getSavedRestDay() === "none" ? "بدون يوم راحة" : ["الأحد", "الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت"][Number(getSavedRestDay())]}
+        </div>
+
+      `;
+
+    }
+
+
+    /* ==========================================
+       COUNTDOWN
+    ========================================== */
+
+    function updateCountdown() {
+
+      const today =
+        getToday();
+
+
+      const planEnd =
+        getPlanEndDate();
+
+
+      const examDate =
+        getExamDate();
+
+
+      if (planEnd) {
+
+        const diff =
+          Math.round(
+            (planEnd - today) /
+            (1000 * 60 * 60 * 24)
+          );
+
+
+        let text;
+
+
+        if (diff > 0) {
+
+          text =
+            `باقي ${diff} يوم على نهاية الخطة`;
+
+        }
+
+        else if (diff === 0) {
+
+          text =
+            `اليوم هو آخر يوم في الخطة 🎯`;
+
+        }
+
+        else {
+
+          text =
+            `انتهت الخطة منذ ${Math.abs(diff)} يوم`;
+
+        }
+
+
+        document.getElementById(
+          "days-to-plan"
+        ).textContent =
+          text;
+
+      }
+
+
+      if (!examDate) {
+
+        document.getElementById(
+          "days-to-exam"
+        ).textContent =
+          "حدد موعد الاختبار";
+
+
+        document.getElementById(
+          "countdown"
+        ).textContent =
+          "حدد موعد الاختبار من الأعلى لعرض العد التنازلي.";
+
+        return;
+
+      }
+
+
+      const examDiff =
+        Math.round(
+          (examDate - today) /
+          (1000 * 60 * 60 * 24)
+        );
+
+
+      if (examDiff > 0) {
+
+        document.getElementById(
+          "days-to-exam"
+        ).textContent =
+          `${examDiff} يوم`;
+
+
+        document.getElementById(
+          "countdown"
+        ).textContent =
+          `⏳ باقي على الاختبار ${examDiff} يوم`;
+
+      }
+
+
+      else if (examDiff === 0) {
+
+        document.getElementById(
+          "days-to-exam"
+        ).textContent =
+          "اليوم 🎯";
+
+
+        document.getElementById(
+          "countdown"
+        ).textContent =
+          "🎯 الاختبار اليوم — بالتوفيق!";
+
+      }
+
+
+      else {
+
+        document.getElementById(
+          "days-to-exam"
+        ).textContent =
+          `انتهى منذ ${Math.abs(examDiff)} يوم`;
+
+
+        document.getElementById(
+          "countdown"
+        ).textContent =
+          `انتهى موعد الاختبار منذ ${Math.abs(examDiff)} يوم`;
+
+      }
+
+    }
+
+
+    /* ==========================================
+       CURRENT PHASE
+    ========================================== */
+
+    /* النسخة السابقة من تحديد المرحلة محفوظة للرجوع إليها. */
+    function legacyGetCurrentPhase()  {
+
+      const today =
+        getToday();
+
+
+      const start =
+        getStartDate();
+
+
+      const medicineStart =
+        start;
+
+      const medicineEnd =
+        addDays(start, 14);
+
+
+      const surgeryStart =
+        addDays(start, 15);
+
+      const surgeryEnd =
+        addDays(start, 29);
+
+
+      const obgynStart =
+        addDays(start, 30);
+
+      const obgynEnd =
+        addDays(start, 44);
+
+
+      const pediatricsStart =
+        addDays(start, 45);
+
+      const pediatricsEnd =
+        addDays(start, 59);
+
+
+      const consolidationStart =
+        addMonths(start, 2);
+
+      const consolidationEnd =
+        addMonths(start, 3);
+
+
+      const simulationsStart =
+        addMonths(start, 3);
+
+      const simulationsEnd =
+        addMonths(start, 4);
+
+
+      if (
+        today >= medicineStart &&
+        today <= medicineEnd
+      ) {
+
+        return {
+
+          phase:
+            "المرحلة الأولى",
+
+          subject:
+            "الباطنة — Review Team"
+
+        };
+
+      }
+
+
+      if (
+        today >= surgeryStart &&
+        today <= surgeryEnd
+      ) {
+
+        return {
+
+          phase:
+            "المرحلة الأولى",
+
+          subject:
+            "الجراحة — حمود"
+
+        };
+
+      }
+
+
+      if (
+        today >= obgynStart &&
+        today <= obgynEnd
+      ) {
+
+        return {
+
+          phase:
+            "المرحلة الأولى",
+
+          subject:
+            "النساء والولادة — وفاء"
+
+        };
+
+      }
+
+
+      if (
+        today >= pediatricsStart &&
+        today <= pediatricsEnd
+      ) {
+
+        return {
+
+          phase:
+            "المرحلة الأولى",
+
+          subject:
+            "الأطفال — مهدي"
+
+        };
+
+      }
+
+
+      if (
+        today >= consolidationStart &&
+        today < consolidationEnd
+      ) {
+
+        return {
+
+          phase:
+            "الشهر الثالث",
+
+          subject:
+            "MG / GB + 200 Anki يوميًا"
+
+        };
+
+      }
+
+
+      if (
+        today >= simulationsStart &&
+        today < simulationsEnd
+      ) {
+
+        return {
+
+          phase:
+            "الشهر الرابع",
+
+          subject:
+            "تجميعات + مراجعة الأخطاء"
+
+        };
+
+      }
+
+
+      const allTasks =
+        getAllTasks();
+
+
+      const completed =
+        allTasks.length > 0 &&
+        allTasks.every(
+          task =>
+            localStorage.getItem(
+              task.id
+            ) === "true"
+        );
+
+
+      if (completed) {
+
+        return {
+
+          phase:
+            "الخطة مكتملة 🎉",
+
+          subject:
+            "أحسنت!"
+
+        };
+
+      }
+
+
+      return {
+
+        phase:
+          "قبل بداية الخطة",
+
+        subject:
+          "جاهز للبدء"
+
+      };
+
+    }
+
+
+
+    function getCurrentPhase() {
+      const today = getToday();
+      const start = getStartDate();
+      const planEnd = planSchedule.planEnd || addMonths(start, 4);
+      const revisionStart = planSchedule.revisionStart || addDays(planEnd, -30);
+      const stageTwoStart = planSchedule.stageTwoStart || revisionStart;
+
+      if (today < start) {
+        return { phase: "قبل بداية الخطة", subject: "جاهز للبدء" };
+      }
+
+      if (today >= planEnd) {
+        const allTasks = getAllTasks();
+        const completed = allTasks.length > 0 && allTasks.every(task => localStorage.getItem(task.id) === "true");
+        return completed
+          ? { phase: "الخطة مكتملة 🎉", subject: "أحسنت!" }
+          : { phase: "انتهت فترة الخطة", subject: "راجع المهام المتبقية" };
+      }
+
+      if (isRestDay(today)) {
+        return { phase: "يوم الراحة الأسبوعي", subject: "استراحة واستعادة النشاط" };
+      }
+
+      if (today >= revisionStart) {
+        return {
+          phase: "آخر 30 يومًا قبل الاختبار",
+          subject: "تجميعات + مراجعة الأخطاء + محاكاة الاختبارات"
+        };
+      }
+
+      if (today >= stageTwoStart) {
+        return {
+          phase: "المرحلة الثانية",
+          subject: "MG / GB + 200 Anki يوميًا"
+        };
+      }
+
+      const todaySubject = [
+        ["medicine", "الباطنة — Review Team"],
+        ["surgery", "الجراحة — حمود"],
+        ["obgyn", "النساء والولادة — وفاء"],
+        ["pediatrics", "الأطفال — مهدي"]
+      ].find(([key]) => tasksData[key].some(task => dateToInputValue(task.date) === dateToInputValue(today)));
+
+      return {
+        phase: "المرحلة الأولى — المواد الأساسية",
+        subject: todaySubject ? todaySubject[1] : "المواد الأساسية"
+      };
+    }
+
+
+    /* ==========================================
+       DASHBOARD
+    ========================================== */
+
+    function updateDashboard() {
+
+      const current =
+        getCurrentPhase();
+
+
+      document.getElementById(
+        "dashboard-phase"
+      ).textContent =
+        current.phase;
+
+
+      document.getElementById(
+        "dashboard-subject"
+      ).textContent =
+        current.subject;
+
+    }
+
+
+    /* ==========================================
+       SAVE FLEXIBLE PLAN SETTINGS
+    ========================================== */
+
+    function savePlanSettings() {
+      const restDay = document.getElementById("rest-day").value;
+      const ratio = document.getElementById("stage-ratio").value;
+
+      localStorage.setItem(STORAGE_REST_DAY, restDay);
+      localStorage.setItem(STORAGE_STAGE_RATIO, ratio);
+
+      buildPlan();
+      renderTasks();
+      updateAll();
+    }
+
+
+    /* ==========================================
+       CHANGE START DATE
+    ========================================== */
+
+    function changeStartDate() {
+
+      const input =
+        document.getElementById(
+          "start-date"
+        );
+
+
+      if (!input.value) return;
+
+
+      localStorage.setItem(
+        STORAGE_START_DATE,
+        input.value
+      );
+
+      const savedExamDate = getExamDate();
+      if (savedExamDate && savedExamDate < addDays(getStartDate(), 31)) {
+        alert("موعد الاختبار الحالي قريب جدًا من بداية الخطة. تم إلغاء الموعد المحفوظ؛ أدخل موعدًا يتيح 30 يومًا للمراجعة.");
+        localStorage.removeItem(STORAGE_EXAM_DATE);
+        document.getElementById("exam-date-input").value = "";
+      }
+
+      buildPlan();
+
+      renderTasks();
+
+      updateAll();
+
+    }
+
+
+    /* ==========================================
+       CHANGE EXAM DATE
+    ========================================== */
+
+    function changeExamDate() {
+
+      const input =
+        document.getElementById(
+          "exam-date-input"
+        );
+
+
+      if (!input.value) {
+        localStorage.removeItem(STORAGE_EXAM_DATE);
+      } else {
+        const selectedExamDate = parseLocalDate(input.value);
+        const minimumExamDate = addDays(getStartDate(), 31);
+
+        if (selectedExamDate < minimumExamDate) {
+          alert("يجب أن يكون موعد الاختبار بعد بداية الخطة بأكثر من 30 يومًا حتى نتمكن من تخصيص آخر 30 يومًا للمراجعة.");
+          const savedExamDate = getExamDate();
+          input.value = savedExamDate ? dateToInputValue(savedExamDate) : "";
+          return;
+        }
+
+        localStorage.setItem(STORAGE_EXAM_DATE, input.value);
+      }
+
+
+      buildPlan();
+      renderTasks();
+      updateAll();
+
+    }
+
+
+    /* ==========================================
+       RESET
+    ========================================== */
+
+    function resetAllProgress() {
+
+      const confirmed =
+        confirm(
+          "هل أنت متأكد من إعادة تعيين جميع المهام؟"
+        );
+
+
+      if (!confirmed) return;
+
+
+      getAllTasks().forEach(
+        task => {
+
+          localStorage.removeItem(
+            task.id
+          );
+
+        }
+      );
+
+
+      renderTasks();
+
+      updateAll();
+
+    }
+
+
+    /* ==========================================
+       MENU
+    ========================================== */
+
+    function toggleMenu() {
+
+      const menu =
+        document.getElementById(
+          "menu"
+        );
+
+
+      menu.classList.toggle(
+        "hidden"
+      );
+
+    }
+
+
+    /* ==========================================
+       PAGE NAVIGATION
+    ========================================== */
+
+    function showPage(page) {
+
+      document.getElementById(
+        "home-page"
+      ).classList.add("hidden");
+
+
+      document.getElementById(
+        "plan-page"
+      ).classList.add("hidden");
+
+
+      document.getElementById(
+        "sources-page"
+      ).classList.add("hidden");
+
+
+      if (page === "home") {
+
+        document.getElementById(
+          "home-page"
+        ).classList.remove("hidden");
+
+      }
+
+
+      if (page === "plan") {
+
+        document.getElementById(
+          "plan-page"
+        ).classList.remove("hidden");
+
+      }
+
+
+      if (page === "sources") {
+
+        document.getElementById(
+          "sources-page"
+        ).classList.remove("hidden");
+
+      }
+
+
+      document.getElementById(
+        "menu"
+      ).classList.add("hidden");
+
+
+      window.scrollTo({
+
+        top: 0,
+
+        behavior: "smooth"
+
+      });
+
+    }
+
+
+    /* ==========================================
+       GO TO SECTION
+    ========================================== */
+
+    function goToSection(id) {
+
+      showPage("plan");
+
+
+      setTimeout(() => {
+
+        const element =
+          document.getElementById(id);
+
+
+        if (element) {
+
+          element.scrollIntoView({
+
+            behavior: "smooth",
+
+            block: "start"
+
+          });
+
+        }
+
+      }, 100);
+
+    }
+
+
+    /* ==========================================
+       CLOSE MENU
+    ========================================== */
+
+    document.addEventListener(
+      "click",
+      function(event) {
+
+        const menu =
+          document.getElementById(
+            "menu"
+          );
+
+
+        const menuButton =
+          event.target.closest(
+            'button[onclick="toggleMenu()"]'
+          );
+
+
+        if (
+          !menu.contains(event.target) &&
+          !menuButton
+        ) {
+
+          menu.classList.add(
+            "hidden"
+          );
+
+        }
+
+      }
+    );
+
+
+    /* ==========================================
+       UPDATE EVERYTHING
+    ========================================== */
+
+    function updateAll() {
+
+      updateProgressUI();
+
+      updatePlanSummary();
+
+      updateCountdown();
+
+      updateDashboard();
+
+    }
+
+
+    /* ==========================================
+       INITIALIZE
+    ========================================== */
+
+    document.addEventListener(
+      "DOMContentLoaded",
+      function() {
+
+        const startDate =
+          getStartDate();
+
+
+        document.getElementById(
+          "start-date"
+        ).value =
+          dateToInputValue(startDate);
+
+
+        document.getElementById("rest-day").value = getSavedRestDay();
+        document.getElementById("stage-ratio").value = getSavedStageRatio();
+
+        const examDate =
+          getExamDate();
+
+
+        if (examDate) {
+
+          document.getElementById(
+            "exam-date-input"
+          ).value =
+            dateToInputValue(examDate);
+
+        }
+
+
+        buildPlan();
+
+        renderTasks();
+
+        updateVisitCounter();
+
+        updateAll();
+
+      }
+    );
+
+  </script>
+
+</body>
+</html>
